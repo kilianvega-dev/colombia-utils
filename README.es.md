@@ -23,19 +23,56 @@ pip install colombia-utils
 
 ## Uso
 
-```python
-from datetime import date
-from colombia_utils import holidays, is_holiday, business_days, nit_check_digit
+```pycon
+>>> from datetime import date
+>>> from colombia_utils import holidays, is_holiday, business_days, nit_check_digit
+>>> for day, name in holidays(2027)[:3]:
+...     print(day, name)
+2027-01-01 Año Nuevo
+2027-01-11 Reyes Magos
+2027-03-22 San José
+>>> is_holiday(date(2027, 1, 11))  # Reyes Magos pasa al lunes
+True
+>>> business_days(date(2027, 3, 1), date(2027, 3, 31))  # Cuenta ambos extremos
+20
+>>> nit_check_digit("800.197.268")
+4
 
-holidays(2027)[:3]
-# [(date(2027, 1, 1), 'Año Nuevo'), (date(2027, 1, 11), 'Reyes Magos'), (date(2027, 3, 22), 'San José')]
-
-is_holiday(date(2027, 1, 11))                          # True: Reyes Magos pasa al lunes
-business_days(date(2027, 3, 1), date(2027, 3, 31))     # 20: cuenta ambos extremos
-nit_check_digit("800.197.268")                         # 4
 ```
 
 Las funciones tienen nombres en inglés y los festivos vienen con su nombre en español. La tabla completa de funciones está en el [README en inglés](README.md#usage).
+
+## Recetas
+
+### ¿Cuál es el siguiente día hábil?
+
+Empieza por el día siguiente a la fecha de referencia. El viernes 8 de enero de 2027 precede a un fin de semana y al lunes festivo de Reyes Magos, así que el siguiente día hábil es el martes 12.
+
+```pycon
+>>> from datetime import date, timedelta
+>>> from colombia_utils import is_business_day
+>>> dia = date(2027, 1, 8) + timedelta(days=1)
+>>> while not is_business_day(dia):
+...     dia += timedelta(days=1)
+>>> print(dia)
+2027-01-12
+
+```
+
+### ¿Qué festivos hay en un mes?
+
+Filtra la lista que devuelve `holidays` por el número del mes. Conserva los pares de fecha y nombre: puede haber dos festivos en la misma fecha.
+
+```pycon
+>>> from colombia_utils import holidays
+>>> for dia, nombre in holidays(2027):
+...     if dia.month == 3:
+...         print(dia, nombre)
+2027-03-22 San José
+2027-03-25 Jueves Santo
+2027-03-26 Viernes Santo
+
+```
 
 ## Licencia
 

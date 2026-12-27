@@ -23,16 +23,21 @@ pip install colombia-utils
 
 ## Usage
 
-```python
-from datetime import date
-from colombia_utils import holidays, is_holiday, business_days, nit_check_digit
+```pycon
+>>> from datetime import date
+>>> from colombia_utils import holidays, is_holiday, business_days, nit_check_digit
+>>> for day, name in holidays(2027)[:3]:
+...     print(day, name)
+2027-01-01 Año Nuevo
+2027-01-11 Reyes Magos
+2027-03-22 San José
+>>> is_holiday(date(2027, 1, 11))  # Reyes Magos moved to Monday
+True
+>>> business_days(date(2027, 3, 1), date(2027, 3, 31))  # Both ends included
+20
+>>> nit_check_digit("800.197.268")
+4
 
-holidays(2027)[:3]
-# [(date(2027, 1, 1), 'Año Nuevo'), (date(2027, 1, 11), 'Reyes Magos'), (date(2027, 3, 22), 'San José')]
-
-is_holiday(date(2027, 1, 11))                          # True: Reyes Magos moved to Monday
-business_days(date(2027, 3, 1), date(2027, 3, 31))     # 20: both ends included
-nit_check_digit("800.197.268")                         # 4
 ```
 
 | Function | Returns |
